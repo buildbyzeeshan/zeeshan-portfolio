@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Zeeshan | Computer Science Student and AI Builder</title>
+  <meta name="description" content="Portfolio of Muhammad Zeeshan, a BS Computer Science student at Thal University Bhakkar building AI projects with Python and learning AI agents and automation.">
+  <meta name="author" content="Muhammad Zeeshan">
+  <meta name="theme-color" content="#0A1030">
+  <meta property="og:title" content="Muhammad Zeeshan | Portfolio">
+  <meta property="og:description" content="BS Computer Science student building AI projects with Python. Learning AI agents, workflows and automation.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232447F5'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EMZ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Palette: navy, deep blue, royal blue, mint */
+    :root {
+      --night: #070B24;
+      --navy: #0A1030;
+      --deep: #0F1A5C;
+      --royal: #2447F5;
+      --mint: #2DD4A0;
+      --ink: #F2F5FF;
+      --muted: #B9C4F0;
+      --glass: rgba(255, 255, 255, .07);
+      --line: rgba(255, 255, 255, .16);
+      --head: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+      --body: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      background: var(--navy);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    header.bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7, 11, 36, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 62px; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: var(--head); font-weight: 800; font-size: 19px; text-decoration: none; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
+    nav a:hover { color: #fff; border-bottom-color: var(--mint); }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 56px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(36, 71, 245, .6), transparent 55%),
+        radial-gradient(circle at 5% 100%, rgba(45, 212, 160, .14), transparent 45%),
+        var(--navy);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    .hero h1 {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    .role { margin-top: 14px; font-family: var(--head); font-weight: 500; font-size: 1.2rem; color: var(--mint); }
+    .intro { margin-top: 20px; max-width: 54ch; color: var(--muted); font-size: 1.08rem; }
+    .actions { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+      padding: 12px 22px; border-radius: 10px; border: 1.5px solid #fff;
+    }
+    .btn.primary { background: var(--mint); border-color: var(--mint); color: var(--night); }
+    .btn.primary:hover { background: #fff; border-color: #fff; }
+    .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    .photo { justify-self: center; position: relative; width: min(100%, 380px); aspect-ratio: 1; isolation: isolate; }
+    .photo .ring { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; border: 4px solid var(--mint); background: var(--navy); box-shadow: 0 0 0 12px rgba(36, 71, 245, .28); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); display: block; }
+    .badge {
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: -26px; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+      background: var(--night); border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 16px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    }
+    .badge i { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); display: block; }
+    .socials { list-style: none; display: flex; gap: 22px; margin-top: 24px; flex-wrap: wrap; }
+    .socials a { font-weight: 600; font-size: 15px; text-decoration: none; color: var(--muted); border-bottom: 2px solid var(--line); padding-bottom: 2px; }
+    .socials a:hover { color: var(--mint); border-bottom-color: var(--mint); }
+    .facts { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; gap: 14px 34px; flex-wrap: wrap; }
+    .facts dt { font-size: 13px; color: var(--muted); }
+    .facts dd { font-size: 15px; font-weight: 600; max-width: 24ch; line-height: 1.4; }
+
+    /* Learning path */
+    .path { padding: 40px 0 56px; background: var(--deep); }
+    .path h2 { font-family: var(--head); font-size: 1rem; font-weight: 600; color: var(--muted); margin-bottom: 18px; }
+    .flow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+    .flow li { position: relative; padding-top: 30px; padding-right: 16px; font-weight: 600; font-size: 15px; line-height: 1.4; }
+    .flow li::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--deep); border: 3px solid var(--line);
+      animation: lit .5s ease forwards; animation-delay: calc(var(--i) * .55s + .4s);
+    }
+    .flow li::after {
+      content: ""; position: absolute; top: 6px; left: 22px; right: 6px; height: 4px; border-radius: 2px; background: var(--line);
+    }
+    .flow li:last-child::after { display: none; }
+    .flow li span { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+    .flow li.now::before { animation-name: litNow; }
+    @keyframes lit { to { background: var(--mint); border-color: var(--mint); } }
+    @keyframes litNow { to { background: var(--deep); border-color: var(--mint); box-shadow: 0 0 0 5px rgba(45, 212, 160, .25); } }
+
+    /* Sections */
+    section.block { padding: 72px 0; }
+    section.block .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+    section.block h2 { font-family: var(--head); font-weight: 700; font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.2; }
+    .s-royal { background: linear-gradient(135deg, #1B2B8C 0%, #121C63 100%); --muted: #D2DAF7; --line: rgba(255, 255, 255, .28); }
+    .s-navy { background: var(--navy); }
+    .s-deep { background: var(--deep); }
+    .lead { max-width: 60ch; }
+    .lead p + p { margin-top: 14px; }
+    .muted { color: var(--muted); }
+
+    /* Education */
+    .edu { background: var(--glass); border: 1px solid var(--line); border-left: 5px solid var(--mint); border-radius: 6px 16px 16px 6px; padding: 26px 28px; }
+    .edu h3 { font-family: var(--head); font-size: 1.4rem; font-weight: 700; }
+    .edu p { color: var(--muted); }
+
+    /* Skills */
+    .skills { display: grid; gap: 22px; }
+    .skills h3 { font-size: 15px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .chips li { background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 15px; font-weight: 500; }
+    .chips.learning li { border-style: dashed; border-color: var(--mint); background: rgba(45, 212, 160, .12); color: var(--mint); }
+
+    /* Projects */
+    .projects { display: grid; gap: 20px; }
+    .side { border-left: 4px solid var(--mint); background: var(--glass); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 4px 14px 14px 4px; padding: 22px 26px; }
+    .side h3 { font-family: var(--head); font-size: 1.3rem; font-weight: 700; }
+    .side p { margin-top: 8px; color: var(--muted); max-width: 60ch; }
+    .side .tags li { border-color: var(--line); color: var(--muted); }
+    .side a.link { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--mint); text-underline-offset: 4px; }
+
+    /* Contact */
+    .contact-list { list-style: none; display: grid; gap: 14px; margin-top: 22px; }
+    .contact-list li { display: grid; grid-template-columns: 90px 1fr; gap: 12px; align-items: baseline; }
+    .contact-list span { color: var(--muted); font-size: 15px; }
+    .contact-list a { font-weight: 600; text-underline-offset: 4px; word-break: break-word; }
+    .contact-list a:hover { color: var(--mint); }
+
+    footer { background: var(--night); padding: 30px 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero { padding: 44px 0 48px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+      .photo { order: -1; width: 240px; }
+      .photo { margin-bottom: 20px; }
+      section.block .wrap { grid-template-columns: 1fr; gap: 20px; }
+      section.block { padding: 52px 0; }
+      .flow { grid-template-columns: 1fr; }
+      .flow li { padding: 0 0 24px 34px; }
+      .flow li::before { top: 3px; }
+      .flow li::after { top: 24px; left: 6px; right: auto; width: 4px; height: calc(100% - 22px); }
+      .contact-list li { grid-template-columns: 1fr; gap: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .flow li::before { animation-duration: .01s; animation-delay: 0s; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top">Muhammad Zeeshan</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Muhammad Zeeshan</h1>
+          <p class="role">Computer Science student and AI builder</p>
+          <p class="intro">I am a BS Computer Science student at Thal University Bhakkar. I build AI projects in Python, and I am currently learning AI agents and AI workflows to grow into an AI automation expert.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">View my projects</a>
+            <a class="btn ghost" href="#contact">Contact me</a>
+          </div>
+          <ul class="socials" aria-label="Social links">
+            <li><a href="https://github.com/buildbyzeeshan" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/buildbyzeeshan" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/hiratech.it" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+          <dl class="facts">
+            <div><dt>Studying</dt><dd>BS Computer Science, Thal University Bhakkar</dd></div>
+            <div><dt>Based in</dt><dd>Darya Khan, Bhakkar, Pakistan</dd></div>
+            <div><dt>Focus</dt><dd>Python and AI projects</dd></div>
+          </dl>
+        </div>
+        <div class="photo">
+          <div class="ring"><img src="profile.jpeg" alt="Portrait of Muhammad Zeeshan" width="380" height="380"></div>
+          <div class="badge"><i></i>Learning AI agents</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <h2 id="path-title">My learning path</h2>
+        <ol class="flow">
+          <li style="--i:0">Python and C++<span>Programming and OOP basics</span></li>
+          <li style="--i:1">Machine learning and RAG<span>AI Study Assistant</span></li>
+          <li style="--i:2" class="now">AI agents and workflows<span>Learning right now</span></li>
+          <li style="--i:3">AI automation<span>My goal</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block s-royal" id="about">
+      <div class="wrap">
+        <h2>About me</h2>
+        <div class="lead">
+          <p>I am Muhammad Zeeshan from Darya Khan, Bhakkar, Pakistan. I am in the second semester of my BS Computer Science degree, and I learn by building real projects.</p>
+          <p>After finishing a Python to AI course, I built an AI Study Assistant that answers questions from study material. I am now learning AI agents and AI workflows step by step. My goal is to become an AI automation expert and build useful tools for real clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block s-navy" id="education">
+      <div class="wrap">
+        <h2>Education</h2>
+        <div>
+          <div class="edu">
+            <h3>BS Computer Science</h3>
+            <p>Thal University Bhakkar</p>
+            <p>Currently in 2nd semester</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block s-deep" id="skills">
+      <div class="wrap">
+        <h2>Skills and interests</h2>
+        <div class="skills">
+          <div>
+            <h3>Programming</h3>
+            <ul class="chips"><li>Python</li><li>C++</li><li>Object-Oriented Programming</li></ul>
+          </div>
+          <div>
+            <h3>AI and tools</h3>
+            <ul class="chips"><li>Machine Learning basics</li><li>RAG</li><li>Streamlit</li><li>Web scraping</li><li>Git and GitHub</li></ul>
+          </div>
+          <div>
+            <h3>Currently learning</h3>
+            <ul class="chips learning"><li>AI agents</li><li>AI workflows</li><li>AI automation</li></ul>
+          </div>
+          <div>
+            <h3>Interests</h3>
+            <ul class="chips"><li>Agentic AI</li><li>Automation</li><li>Building real-world projects</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block s-navy" id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="projects">
+          <article class="side">
+            <h3>AI Study Assistant</h3>
+            <p>A RAG-based assistant that reads study material and answers questions from it, so studying becomes faster and simpler. Built with a Streamlit interface.</p>
+            <ul class="tags"><li>Python</li><li>RAG</li><li>Streamlit</li><li>AI</li></ul>
+            <a class="link" href="https://github.com/buildbyzeeshan/ai-study-assistant" target="_blank" rel="noopener">View on GitHub</a>
+          </article>
+          <article class="side">
+            <h3>Solar Price Tracker</h3>
+            <p>A Python project that tracks solar product prices from the web and helps find good deals.</p>
+            <ul class="tags"><li>Python</li><li>Web scraping</li><li>AI</li></ul>
+            <a class="link" href="https://github.com/buildbyzeeshan/solar-price-tracker" target="_blank" rel="noopener">View on GitHub</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block s-royal" id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <div>
+          <p class="lead">I am open to internships, learning opportunities and AI projects. Send me a message on any of these:</p>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:mzeeshan43777@gmail.com">mzeeshan43777@gmail.com</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/buildbyzeeshan" target="_blank" rel="noopener">linkedin.com/in/buildbyzeeshan</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/hiratech.it" target="_blank" rel="noopener">instagram.com/hiratech.it</a></li>
+            <li><span>GitHub</span><a href="https://github.com/buildbyzeeshan" target="_blank" rel="noopener">github.com/buildbyzeeshan</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Muhammad Zeeshan &middot; Darya Khan, Bhakkar, Pakistan</div>
+  </footer>
+
+</body>
+</html>
